@@ -1,0 +1,27 @@
+# Template manifest. Schema: .github/scripts/manifest.py
+description: Installs Azure DevOps Server (a basic single server with SQL Server Express) on a Windows Server VM, driven from your machine over ssh.
+tags: [azure-devops, windows, git, cloud-hypervisor]
+entrypoint: install.sh
+type: local
+env:
+  - name: VM_IP
+    required: true
+    description: Address of the Windows Server VM (onctl -p ch create with a Windows image).
+  - name: SSH_KEY
+    description: "Private key for the VM (default: ~/.ssh/id_ed25519)."
+  - name: SSH_USER
+    description: "ssh user on the VM (default: Administrator)."
+  - name: ADMIN_PASSWORD
+    description: "Creates ADMIN_USER, a local administrator with this password, for the web UI and git (Windows authentication). Unset: no user is created."
+  - name: ADMIN_USER
+    description: "Name of that user (default: adoadmin)."
+  - name: PUBLIC_URL
+    description: "Server URL (default: http://VM_IP/)."
+  - name: ADO_ISO
+    description: "Air-gapped: a local Azure DevOps Server ISO to upload instead of downloading it on the VM."
+  - name: ADO_ISO_URL
+    description: "Where the VM downloads the ISO (default: the current Azure DevOps Server release)."
+  - name: SQLEXPRESS_EXE
+    description: "Air-gapped: a local SQLEXPR_x64_ENU.exe to upload; otherwise configuration downloads SQL Server Express."
+  - name: DNS_SERVERS
+    description: "DNS servers set on the VM, comma-separated (default: 1.1.1.1,8.8.8.8; empty leaves DNS alone)."
