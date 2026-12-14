@@ -2,3 +2,6 @@
 description: Sets up Nginx web server.
 tags: [nginx, webserver, proxy]
 entrypoint: install.sh
+env:
+  - name: UPSTREAM
+    description: "URL to proxy port 80 to, e.g. http://10.0.0.5:9001. Unset: Nginx's default page."
